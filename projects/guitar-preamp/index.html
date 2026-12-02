@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  
+  <header>
+    <h1 class="post-headline">Eyoel Negash</h1>
+    <h3 class="post-description"></h3>
+    <div class="navbar links scroll">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/career/">Career Goals</a>
+        <a href="/resume/">Resume</a>
+        <a href="/contact/">Contact</a>
+</div>
+
+  </header>
+  
+
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Portable Guitar Preamp | Eyoel Negash</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Portable Guitar Preamp" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="My Discovery Project, a JFET guitar preamp with a three-band EQ for quiet headphone practice. Built and working!" />
+<meta name="twitter:description" property="og:description" content="My Discovery Project, a JFET guitar preamp with a three-band EQ for quiet headphone practice. Built and working!" />
+<link rel="canonical" href="/projects/guitar-preamp/" />
+<meta property="og:url" content="/projects/guitar-preamp/" />
+<meta property="og:site_name" content="Eyoel Negash" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-02T21:07:08+00:00" />
+<meta property="article:modified_time" content="2026-12-02T21:07:08+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Portable Guitar Preamp" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-02T21:07:08+00:00","datePublished":"2026-12-02T21:07:08+00:00","description":"My Discovery Project, a JFET guitar preamp with a three-band EQ for quiet headphone practice. Built and working!","headline":"Portable Guitar Preamp","mainEntityOfPage":{"@type":"WebPage","@id":"/projects/guitar-preamp/"},"url":"/projects/guitar-preamp/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <!-- insert favicons, used https://realfavicongenerator.net/ -->
+<link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
+
+  <!-- MathJax -->
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-MML-AM_CHTML">
+  </script>
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+     processEscapes: true
+    }
+  });
+</script>
+
+
+  <!-- Load fontawesome here for faster loadtimes: https://stackoverflow.com/a/35880730/9523246 -->
+  <script type="text/javascript">
+    (function () {
+      var css = document.createElement('link');
+      css.href = 'https://use.fontawesome.com/releases/v6.7.2/css/all.css';
+      css.rel = 'stylesheet';
+      css.type = 'text/css';
+      //this class is added to the body when fontawesome is loaded
+      //this is done to make the fontawesome icons appear at the same time as the custome CSS-only logos
+      var showIcons = function () {
+        document.body.classList.add('fontawesome-loaded');
+      };
+      css.onload = showIcons;
+      css.onerror = showIcons;
+      setTimeout(showIcons, 1500);
+      document.getElementsByTagName('head')[0].appendChild(css);
+    })();
+  </script>
+
+</head>
+
+<body>
+  <main>
+    <article>
+      <h1 class="post-headline">Portable Guitar Preamp</h1>
+
+
+<p><strong>Discovery Project</strong> · Status: <strong>complete</strong> (December 2026). The circuit is built and working; all that’s left is putting it in a box.</p>
+
+<p><img src="/assets/images/preamp-setup.jpg" alt="The finished preamp prototype on a lab bench, with an electric guitar plugged into it and headphones plugged into its output"></p>
+
+<h2 id="overview">Overview</h2>
+
+<p>For my ECE Discovery Project, I built a small, battery-powered guitar preamp so I can practice through headphones without playing through a loud amplifier. The build follows the <a href="https://www.instructables.com/Portable-Guitar-Preamp" target="_blank" rel="noopener noreferrer">Portable Guitar Preamp</a> guide on Instructables, which is based on a <a href="http://www.redcircuits.com/Page120.htm" target="_blank" rel="noopener noreferrer">solid-state Fender Blackface preamp</a> that uses JFET transistors in place of vacuum tubes. In place of the original Fender tone controls, it uses the passive tone stack from the <a href="https://runoffgroove.com/tonemender.html" target="_blank" rel="noopener noreferrer">Tonemender</a> by runoffgroove, which gives me bass, mid, and treble controls.</p>
+
+<p><img src="/assets/images/preamp-signal-flow.svg" alt="Signal flow diagram: guitar into a JFET gain stage, through the passive Tonemender tone stack with bass, mid, treble and mid shift, then volume with a bright switch, then a second JFET gain stage and output buffer to headphones or an amp. Powered by 18 volts from two 9 volt batteries."></p>
+
+<h2 id="the-problem">The problem</h2>
+
+<p>I wanted to practice guitar at home without disturbing my family. A full amplifier is loud, and turning it all the way down usually makes the tone thin and lifeless. Commercial headphone amps exist, but I wanted to understand how a guitar signal is shaped, not just buy a box that does it for me. That made it a good engineering problem: design something small and portable that still sounds good at low volume.</p>
+
+<h2 id="the-design">The design</h2>
+
+<ul>
+  <li>
+<strong>Two JFET gain stages</strong> do the work that vacuum tubes do in a Fender amp, with a <strong>Fender-style input</strong> network in front.</li>
+  <li>
+<strong>A passive tone stack</strong> with <strong>Bass, Mid, and Treble</strong> knobs and a <strong>Mid Shift</strong> switch (a DPDT toggle) that changes the voicing between a Fender-style and a Marshall-style midrange.</li>
+  <li>
+<strong>A volume control with a Bright switch</strong>, which uses a small 120 pF capacitor to let more treble through at lower volume settings.</li>
+  <li>
+<strong>An output buffer</strong> so the preamp can drive headphones or an amp input without losing signal.</li>
+  <li>
+<strong>18 V power</strong> from two 9 V batteries in series, switched by a latching push button. The circuit draws only a few milliamps, so the batteries last a long time.</li>
+</ul>
+
+<h2 id="the-process">The process</h2>
+
+<p><strong>Research.</strong> I started by studying the source designs and comparing their schematics, parts lists, and power requirements. Combining the two meant working out details the guides don’t spell out. For example, the Tonemender’s tone stack originally connects to an op-amp bias voltage, and in this JFET circuit those points connect to ground instead.</p>
+
+<p><strong>Planning and parts.</strong> I built a full parts list with suppliers and prices before ordering, then picked the right switch for each job: a 6-terminal DPDT toggle for Mid Shift (both halves have to switch together), a 3-terminal toggle for Bright, and a latching push button for power.</p>
+
+<p><strong>Building.</strong> I assembled the circuit on perfboard following a stripboard layout, wired up the pots, switches, and jacks with flying leads, and tested each part before connecting the next.</p>
+
+<p><img src="/assets/images/preamp-board.jpg" alt="Close-up of the hand-wired perfboard circuit held in helping hands, with wires running to the potentiometers, toggle switches, jacks, push-button power switch and 9 volt batteries"></p>
+
+<p><strong>Debugging.</strong> Most of the real learning happened here. I used a multimeter’s continuity mode to identify the tip, ring, and sleeve lugs on each jack before soldering, found a jack whose ring contact was touching ground and worked out when that matters, checked electrolytic capacitor polarity, and confirmed the latching behavior of the power button. My experience assembling harnesses at Roytec helped: it’s much easier to catch a problem early than after everything is permanently connected.</p>
+
+<p><img src="/assets/images/preamp-bench.jpg" alt="The workbench during testing, with the prototype board, multimeter, wire strippers and the stripboard layout open on a laptop"></p>
+
+<h2 id="the-outcome">The outcome</h2>
+
+<p><strong>It’s done, and it works!</strong> I plugged my guitar into the input and my headphones into the output, pressed the power button, and heard my guitar through the preamp. The circuit, controls, switches, jacks, and battery power are all built and working.</p>
+
+<p>The only thing left is to <strong>put it in a box</strong>: mount everything in a grounded metal enclosure, shorten the wiring, and label the controls. After that, I’d like to measure the tone stack’s frequency response and compare it with the published Tonemender curves.</p>
+
+<h2 id="what-i-learned">What I learned</h2>
+
+<ul>
+  <li>
+<strong>A good design starts with understanding the problem, not the parts list.</strong> Building on proven designs let me focus on why each part of the circuit matters.</li>
+  <li>
+<strong>Read the circuit, not just the layout.</strong> Small details, like which jack is the high-gain input or where the tone stack’s reference point connects, change how the whole circuit behaves.</li>
+  <li>
+<strong>Test before you solder.</strong> A multimeter and a few minutes of continuity checks saved me from mistakes that would have been hard to find later.</li>
+  <li>
+<strong>Analog circuits are about signal levels and impedance.</strong> Gain staging, high-impedance inputs, and output buffering went from textbook ideas to things I could hear.</li>
+</ul>
+
+<p><em>Circuit references: the Portable Guitar Preamp guide on Instructables, the solid-state Fender Blackface preamp on redcircuits.com, and the Tonemender by runoffgroove. Photos and the signal flow diagram are my own.</em></p>
+
+
+<!-- Comments only for posts -->
+
+
+    </article>
+  </main>
+
+  <footer>
+    <p class="copy">
+      <small> © Eyoel Negash 2026
+        | Powered by Jekyll and
+        <a target="_blank" href="https://github.com/jitinnair1/gradfolio/" rel="noopener noreferrer">Gradfolio</a>.
+        Last updated on 02 December 2026
+      </small>
+    </p>
+
+    
+    <div class="rounded-social-buttons">
+<a title="" class="social-button email" itemprop="email" href="mailto:%45%79%6F%65%6C%79%6E%65%67%61%73%68@%67%6D%61%69%6C.%63%6F%6D" target="_blank">
+    <i class="far fa-envelope"></i>
+  </a><a title="" class="social-button linkedin" href="https://www.linkedin.com/in/eyoel-negash" itemprop="sameAs" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-linkedin"></i>
+  </a><a title="" class="social-button github" href="https://www.github.com/eyoelynegash" itemprop="sameAs" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-github"></i>
+  </a>
+</div>
+
+    
+
+  </footer>
+
+  <!-- Google Analytics Tracking code -->
+<script src="https://cdn.jsdelivr.net/npm/ga-lite@1/dist/ga-lite.min.js" async></script>
+<script>
+var galite = galite || {};
+galite.UA = '';
+</script>
+
+</body>
+
+</html>
