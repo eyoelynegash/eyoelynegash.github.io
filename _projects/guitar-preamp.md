@@ -1,10 +1,10 @@
 ---
 layout: post
 title: Portable Guitar Preamp
-description: My Discovery Project, a JFET guitar preamp with a three-band EQ for quiet headphone practice. Working prototype!
+description: My Discovery Project, a JFET guitar preamp with a three-band EQ for quiet headphone practice. Built and working!
 ---
 
-**Discovery Project** · Status: **working prototype** (December 2026), next step is the enclosure
+**Discovery Project** · Status: **complete** (December 2026). The circuit is built and working; all that's left is putting it in a box.
 
 <img src="{{ site.baseurl }}/assets/images/preamp-setup.jpg" alt="The finished preamp prototype on a lab bench, with an electric guitar plugged into it and headphones plugged into its output">
 
@@ -42,14 +42,9 @@ I wanted to practice guitar at home without disturbing my family. A full amplifi
 
 ## The outcome
 
-**It works!** I plugged my guitar into the input and my headphones into the output, pressed the power button, and heard my guitar through the preamp. The circuit is now a working prototype, and I'm one enclosure away from a preamp I can use for quiet practice at home.
+**It's done, and it works!** I plugged my guitar into the input and my headphones into the output, pressed the power button, and heard my guitar through the preamp. The circuit, controls, switches, jacks, and battery power are all built and working.
 
-Next steps:
-
-1. Move the circuit into a grounded metal enclosure to cut hum
-2. Shorten the wiring and use shielded cable on the input and volume pot
-3. Measure the frequency response of the tone stack and compare it with the published Tonemender curves
-4. Label the controls and use it for real practice sessions, then note what I'd change in a second version
+The only thing left is to **put it in a box**: mount everything in a grounded metal enclosure, shorten the wiring, and label the controls. After that, I'd like to measure the tone stack's frequency response and compare it with the published Tonemender curves.
 
 ## What I learned
 
